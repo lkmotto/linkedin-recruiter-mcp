@@ -4,7 +4,7 @@ FastMCP server for posting to LinkedIn with a pre-existing token from Doppler.
 
 ## Prerequisites
 
-- Doppler project `motto` must include:
+- Doppler project/config `motto-social/prd` must include:
   - `LINKEDIN_ACCESS_TOKEN`
   - `LINKEDIN_PERSON_URN` (format: `urn:li:person:XXXX`)
 - Python 3.11+
@@ -20,7 +20,7 @@ uv pip install fastmcp httpx
 ## Run locally
 
 ```bash
-doppler run -- python linkedin_mcp.py
+doppler run --project motto-social --config prd -- python linkedin_mcp.py
 ```
 
 ## MCP client config (Factory / Claude)
@@ -33,7 +33,9 @@ doppler run -- python linkedin_mcp.py
       "args": [
         "run",
         "--project",
-        "motto",
+        "motto-social",
+        "--config",
+        "prd",
         "--",
         "python",
         "C:\\Users\\lkmot\\dev\\linkedin-mcp\\linkedin_mcp.py"
@@ -65,4 +67,14 @@ doppler run -- python linkedin_mcp.py
     }
   }
 }
+```
+
+## Token Rotation
+
+The currently available Doppler CLI in this environment does not expose `doppler integrations` / `doppler syncs create`, so auto-sync to Northflank could not be configured here via CLI.
+
+Use the included rotation helper to refresh Northflank runtime env vars from `motto-social/prd` after token rotation:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\rotate.ps1
 ```
