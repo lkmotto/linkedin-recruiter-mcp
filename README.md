@@ -48,3 +48,21 @@ doppler run -- python linkedin_mcp.py
 1. `get_profile`
 2. `create_post`
 3. `delete_post`
+
+## Northflank deployment
+
+- Service URL: `https://http--linkedin-recruiter-mcp--hq2dk45g4bfc.code.run`
+- MCP endpoint: `https://http--linkedin-recruiter-mcp--hq2dk45g4bfc.code.run/mcp`
+
+### Remote MCP client config (HTTP)
+
+```json
+{
+  "mcpServers": {
+    "linkedin-recruiter-remote": {
+      "type": "http",
+      "url": "https://http--linkedin-recruiter-mcp--hq2dk45g4bfc.code.run/mcp"
+    }
+  }
+}
+```
