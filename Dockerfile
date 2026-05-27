@@ -7,4 +7,8 @@ RUN pip install --no-cache-dir fastmcp httpx
 
 COPY linkedin_mcp.py ./
 
+EXPOSE 8080
+ENV MCP_TRANSPORT=streamable-http
+ENV PORT=8080
+
 CMD ["python", "linkedin_mcp.py"]

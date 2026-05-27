@@ -234,4 +234,12 @@ async def list_my_posts(count: int = 10) -> dict:
 
 
 if __name__ == "__main__":
-    mcp.run()
+    transport = os.getenv("MCP_TRANSPORT", "stdio").strip().lower()
+    if transport == "streamable-http":
+        mcp.run(
+            transport="streamable-http",
+            host="0.0.0.0",
+            port=int(os.getenv("PORT", "8080")),
+        )
+    else:
+        mcp.run()
