@@ -5,7 +5,7 @@ WORKDIR /app
 COPY pyproject.toml ./
 RUN pip install --no-cache-dir fastmcp httpx
 
-COPY linkedin_mcp.py ./
+COPY src/linkedin_mcp.py ./linkedin_mcp.py
 
 EXPOSE 8080
 ENV MCP_TRANSPORT=streamable-http
