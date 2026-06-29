@@ -34,10 +34,14 @@ async def _cleanup_previous_post() -> None:
         return
     try:
         result = await delete_post(old_post_urn)
-        print(f"Cleaned up previous pending post: {old_post_urn} (status={result.get('status_code')})")
+        print(
+            f"Cleaned up previous pending post: {old_post_urn} (status={result.get('status_code')})"
+        )
         _clear_state()
     except Exception as exc:
-        print(f"Warning: failed to clean up previous pending post {old_post_urn}: {exc}")
+        print(
+            f"Warning: failed to clean up previous pending post {old_post_urn}: {exc}"
+        )
 
 
 async def main() -> None:
